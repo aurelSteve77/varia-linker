@@ -1,0 +1,60 @@
+[project]
+name = "varia-linker"
+version = "0.1.0"
+description = "Graph-aware schema linker: small encoder plus message passing over the warehouse schema graph."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+authors = [{ name = "Steve Aurel" }]
+dependencies = [
+    "varia-common",
+    "torch>=2.7",
+    "transformers>=4.51",
+    "numpy>=2.2",
+    "typer>=0.15",
+]
+
+[project.optional-dependencies]
+onnx = ["onnx>=1.17", "onnxruntime>=1.21"]
+hub = ["huggingface-hub>=0.30"]
+
+[project.scripts]
+varia-linker = "varia_linker.cli:app"
+
+[project.urls]
+Repository = "https://github.com/aurelSteve77/varia-linker"
+Specification = "https://github.com/aurelSteve77/varia-common/blob/main/docs/SPEC.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "mypy>=1.15",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+varia-common = { git = "https://github.com/aurelSteve77/varia-common", branch = "main" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "N"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Argument", "typer.Option"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
